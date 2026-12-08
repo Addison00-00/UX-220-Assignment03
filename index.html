@@ -19,14 +19,22 @@
       theme: {
         extend: {
           colors: {
-            bone: "#F3EEE3",  // light: parchment page
-            ink: "#121110",  // dark: near-black concrete
-            ash: "#2A2724",  // dark: raised surfaces
-            moss: "#5B6B4E",  // cottage-core green (light accent)
-            ember: "#D9541E",  // orange pipe line (light accent)
-            emberlt: "#FF7A3D",  // orange for dark mode
-            rose: "#E2a4b8",  // soft fantasy pink
+            // 01 Industrial Abyss: structure + navigation
+            ink: "#050608",  // abyss black (dark background)
+            ash: "#111820",  // dark raised surfaces
+            steel: "#27343D",  // deep slate
+            fog: "#6B7B83",  // muted grey
+            bone: "#DCE5E8",  // ice white (light background / dark-mode text)
+            // 02 Frutiger Sanctuary: interactive elements
+            ember: "#006B8C",  // deep teal accent (light mode, readable on ice white)
+            emberlt: "#53DCEB",  // cyan accent (dark mode)
+            aqua: "#00AFCB",  // bright sanctuary cyan
+            // 03 Forgotten Kingdom: editorial / fantasy touches
+            moss: "#A7CED0",  // misty sage (contact section)
+            rose: "#514A53",  // dusk violet
+            parchment: "#D9D2C8",
           },
+
           fontFamily: {
             display: ["Syne", "sans-serif"],
             mono: ["JetBrains Mono", "monospace"],
@@ -112,7 +120,7 @@
       <div class="grain absolute inset-0 pointer-events-none" aria-hidden="true"></div>
       <!-- the orange "pipe" lines from my moodboard -->
       <div aria-hidden="true" class="absolute left-[12%] top-0 h-full w-[3px] bg-ember dark:bg-emberlt"></div>
-      <div aria-hidden="true" class="absolute left-[15%] top-0 h-2/3 w-[3px] bg-ink dark:bg-bone"></div>
+      <div aria-hidden="true" class="absolute left-[15%] top-0 h-2/3 w-[3px] bg-aqua"></div>
       <div aria-hidden="true" class="absolute left-[12%] top-[62%] w-full h-[3px] bg-ember dark:bg-emberlt"></div>
 
       <div class="relative max-w-6xl mx-auto px-5 w-full pl-[20%]">
