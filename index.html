@@ -1,221 +1,175 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The design portfolio of YOUR NAME — visual design, interaction and digital experiences.">
-  <meta name="theme-color" content="#11110f">
-  <title>AFTER / FORM — YOUR NAME</title>
-
-  <!-- Tailwind CDN is convenient for this static GitHub Pages assignment.
-       For a larger production site, compile Tailwind locally. -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Addison — Designer Portfolio</title>
+  <meta name="description" content="Addison: graphic & UX designer. Brutalist structure, fairytale soul." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=JetBrains+Mono:wght@400;600&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind = {
-      config: {
-        darkMode: "class",
-        theme: {
-          extend: {
-            colors: {
-              ink: "rgb(var(--ink) / <alpha-value>)",
-              paper: "rgb(var(--paper) / <alpha-value>)",
-              muted: "rgb(var(--muted) / <alpha-value>)",
-              accent: "rgb(var(--accent) / <alpha-value>)",
-              line: "rgb(var(--line) / <alpha-value>)"
-            },
-            fontFamily: {
-              display: ["Arial", "Helvetica Neue", "sans-serif"],
-              mono: ["ui-monospace", "SFMono-Regular", "monospace"]
-            },
-            letterSpacing: { editorial: "-0.075em" }
-          }
-        }
-      }
+    // darkMode "media" = follows the visitor's browser/OS preference automatically
+    tailwind.config = {
+      darkMode: "media",
+      theme: {
+        extend: {
+          colors: {
+            bone:   "#F3EEE3",  // light: parchment page
+            ink:    "#121110",  // dark: near-black concrete
+            ash:    "#2A2724",  // dark: raised surfaces
+            moss:   "#5B6B4E",  // cottage-core green (light accent)
+            ember:  "#D9541E",  // orange pipe line (light accent)
+            emberlt:"#FF7A3D",  // orange for dark mode
+            rose:   "#E2a4b8",  // soft fantasy pink
+          },
+          fontFamily: {
+            display: ["Syne", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"],
+            fairy: ["Cormorant Garamond", "serif"],
+          },
+        },
+      },
     };
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <script>
-    // Apply the visitor's system preference before the page paints.
-    (() => {
-      const saved = localStorage.getItem("after-form-theme");
-      const preferredDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const theme = saved || (preferredDark ? "dark" : "light");
-      document.documentElement.classList.toggle("dark", theme === "dark");
-      document.documentElement.dataset.theme = theme;
-    })();
-  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+    .grain { background-image: radial-gradient(currentColor 1px, transparent 1px); background-size: 4px 4px; opacity: .06; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .caret::after { content: "_"; animation: blink 1s steps(1) infinite; }
+  </style>
 </head>
+<body class="bg-bone text-ink dark:bg-ink dark:text-bone font-mono antialiased selection:bg-ember selection:text-bone">
 
-<body class="bg-paper text-ink antialiased selection:bg-accent selection:text-white">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 bg-ember text-bone px-4 py-2">Skip to content</a>
 
-  <header class="site-header">
-    <nav class="nav-shell" aria-label="Main navigation">
-      <a class="wordmark" href="#top" aria-label="After Form home">A<span>/</span>F<span class="wordmark-dot">.</span></a>
-
-      <button class="menu-toggle" id="menu-toggle" type="button"
-              aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">
-        <span></span><span></span>
-      </button>
-
-      <div class="nav-links" id="nav-links">
-        <a href="#about">About <span>01</span></a>
-        <a href="#work">Selected work <span>02</span></a>
-        <a href="#skills">Capabilities <span>03</span></a>
-        <a href="#contact">Contact <span>04</span></a>
-      </div>
-
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">
-        <span class="theme-icon" aria-hidden="true">◐</span>
-        <span class="theme-label">Theme</span>
-      </button>
+  <!-- ===== NAV ===== -->
+  <header class="sticky top-0 z-40 border-b-2 border-ink dark:border-bone bg-bone/90 dark:bg-ink/90 backdrop-blur">
+    <nav aria-label="Main" class="max-w-6xl mx-auto flex items-center justify-between px-5 py-4">
+      <a href="#top" class="font-display font-extrabold text-xl tracking-tight">ADDISON<span class="text-ember dark:text-emberlt">.</span></a>
+      <ul class="flex gap-5 sm:gap-8 text-xs sm:text-sm uppercase tracking-widest">
+        <li><a class="hover:text-ember dark:hover:text-emberlt underline-offset-8 hover:underline" href="#about">About</a></li>
+        <li><a class="hover:text-ember dark:hover:text-emberlt underline-offset-8 hover:underline" href="#work">Work</a></li>
+        <li><a class="hover:text-ember dark:hover:text-emberlt underline-offset-8 hover:underline" href="#skills">Skills</a></li>
+        <li><a class="hover:text-ember dark:hover:text-emberlt underline-offset-8 hover:underline" href="#contact">Contact</a></li>
+      </ul>
     </nav>
   </header>
 
   <main id="main">
-    <section class="hero section-wrap" id="top" aria-labelledby="hero-title">
-      <div class="hero-meta mono">
-        <span>INDEPENDENT DESIGNER / DEVELOPER</span>
-        <span>BASED IN [YOUR CITY], CANADA</span>
-      </div>
+    <!-- ===== HERO ===== -->
+    <section id="top" class="relative overflow-hidden min-h-[88vh] flex items-center">
+      <div class="grain absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+      <!-- the orange "pipe" lines from my moodboard -->
+      <div aria-hidden="true" class="absolute left-[12%] top-0 h-full w-[3px] bg-ember dark:bg-emberlt"></div>
+      <div aria-hidden="true" class="absolute left-[15%] top-0 h-2/3 w-[3px] bg-ink dark:bg-bone"></div>
+      <div aria-hidden="true" class="absolute left-[12%] top-[62%] w-full h-[3px] bg-ember dark:bg-emberlt"></div>
 
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot"></span> PORTFOLIO — 2026</p>
-          <h1 id="hero-title">DESIGN IS<br>A FORM OF<br><span class="outline-word">THINKING.</span></h1>
-          <div class="hero-bottom">
-            <p class="hero-intro">I’m <strong>YOUR NAME</strong> — a curious creative exploring the space between visual communication, digital experiences, and thoughtful design.</p>
-            <a class="circle-link" href="#work" aria-label="Explore selected work"><span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-
-        <div class="hero-art" aria-label="Abstract architectural graphic made from lines and geometric shapes" role="img">
-          <div class="art-index mono">FIG. 001<br>FORM / FUNCTION</div>
-          <div class="art-ring"></div>
-          <div class="art-line art-line-one"></div>
-          <div class="art-line art-line-two"></div>
-          <div class="art-block"></div>
-          <div class="art-cross">+</div>
-          <div class="art-caption mono">A STUDY IN<br>CONTRAST &amp; CLARITY</div>
-          <span class="art-number">A—01</span>
-        </div>
-      </div>
-      <div class="hero-foot mono"><span>SCROLL TO EXPLORE</span><span>CREATIVE PRACTICE / VOL. 01</span></div>
-    </section>
-
-    <section class="about section-wrap section-pad" id="about" aria-labelledby="about-title">
-      <div class="section-heading">
-        <p class="eyebrow mono">01 / THE PERSON</p>
-        <span class="section-rule"></span>
-        <span class="mono section-count">A LITTLE CONTEXT</span>
-      </div>
-      <div class="about-grid">
-        <h2 id="about-title">Curiosity<br>is the <em>starting</em><br>point.</h2>
-        <div class="about-copy">
-          <p class="large-copy">I’m interested in how design can make people feel something, understand something, or see something differently.</p>
-          <p>My creative interests move between minimalism and maximalism, architectural structure and expressive imagery. I’m drawn to visual worlds with atmosphere, strong concepts, and a clear point of view.</p>
-          <p><strong>Replace this paragraph:</strong> Introduce your program, what you are learning, the kind of work you enjoy, and what you hope to contribute to a team. Keep it specific and honest.</p>
-          <a class="text-link" href="#contact">LET’S CONNECT <span aria-hidden="true">↗</span></a>
+      <div class="relative max-w-6xl mx-auto px-5 w-full pl-[20%]">
+        <p class="text-xs uppercase tracking-[0.4em] mb-6">Graphic &amp; UX Designer — Portfolio 2026</p>
+        <h1 class="font-display font-extrabold leading-[0.85] text-[16vw] sm:text-[11vw] lg:text-[9rem] tracking-tighter">
+          port<span class="text-ember dark:text-emberlt">folio</span>
+        </h1>
+        <p class="font-fairy italic text-2xl sm:text-4xl mt-6 max-w-2xl">
+          Concrete structure, fairytale soul.
+        </p>
+        <p class="mt-6 max-w-xl text-sm leading-relaxed caret">I design bold, quiet, confident work</p>
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a href="#work" class="border-2 border-ink dark:border-bone bg-ink text-bone dark:bg-bone dark:text-ink px-6 py-3 uppercase tracking-widest text-sm shadow-[6px_6px_0_0_#D9541E] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition">View work</a>
+          <a href="#contact" class="border-2 border-ink dark:border-bone px-6 py-3 uppercase tracking-widest text-sm hover:bg-ink hover:text-bone dark:hover:bg-bone dark:hover:text-ink transition">Hire me</a>
         </div>
       </div>
     </section>
 
-    <section class="work section-wrap section-pad" id="work" aria-labelledby="work-title">
-      <div class="section-heading">
-        <p class="eyebrow mono">02 / SELECTED WORK</p>
-        <span class="section-rule"></span>
-        <span class="mono section-count">A WORK IN PROGRESS</span>
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="border-t-2 border-ink dark:border-bone">
+      <div class="max-w-6xl mx-auto px-5 py-24 grid md:grid-cols-[1fr_2fr] gap-12 reveal">
+        <h2 class="font-display font-bold text-5xl">01 /<br />About</h2>
+        <div class="space-y-6 text-base leading-relaxed">
+          <p class="font-fairy italic text-3xl">“Bold without shouting. Confident, but humble.”</p>
+          <p>I'm Addison, a designer who lives between two worlds: the raw grids and honest materials of brutalism, and the soft light of cottage-core fantasy. I'm inspired by the worlds of <em>Arcane</em>, <em>Berserk</em>, <em>Cyberpunk: Edgerunners</em> and <em>NieR: Automata</em>: stories about dystopia, hope and what it means to be human.</p>
+          <p>I bring that to clients as work that is clear first and atmospheric second. Layout serves the content, never the other way around.</p>
+        </div>
       </div>
-      <div class="work-heading">
-        <h2 id="work-title">Selected<br><em>experiments.</em></h2>
-        <p>Projects that show how I think, make, test, and refine. Replace the sample cards with work from Assignments 1 and 2.</p>
-      </div>
+    </section>
 
-      <div class="project-grid">
-        <article class="project-card project-wide">
-          <a class="project-visual visual-one" href="#contact" aria-label="Project one placeholder — replace with your project link">
-            <span class="visual-label mono">PROJECT / 001</span>
-            <span class="visual-type">FORM<br><i>FOLLOWS</i><br>FEELING.</span>
-            <span class="visual-stamp">A—F</span>
-          </a>
-          <div class="project-info">
-            <div><h3>Project title goes here</h3><p>Replace with a one-sentence description of the problem and your solution.</p></div>
-            <span class="mono project-type">[ UX / VISUAL ]</span>
+    <!-- ===== WORK ===== -->
+    <section id="work" class="border-t-2 border-ink dark:border-bone bg-ink text-bone dark:bg-ash">
+      <div class="max-w-6xl mx-auto px-5 py-24">
+        <h2 class="font-display font-bold text-5xl mb-14 reveal">02 / Selected work</h2>
+
+        <article class="grid lg:grid-cols-[3fr_2fr] gap-10 items-center mb-24 reveal">
+          <figure class="border-2 border-bone overflow-hidden group">
+            <img src="images/comickaze.png" alt="Two Comickaze convention posters: a glowing white-outline mech robot over a dark crowd, and a large repeating mech with bold geometric title type." class="w-full group-hover:scale-[1.03] transition duration-700" />
+          </figure>
+          <div>
+            <p class="text-xs uppercase tracking-[0.3em] text-emberlt">Poster design · Typography</p>
+            <h3 class="font-display font-extrabold text-4xl mt-3">COMICKAZE</h3>
+            <p class="mt-4 leading-relaxed">Event posters for a comic convention in Brantford. I used an edge-detect neon treatment to turn a mech into a glowing outline, then compared a calm centered layout with a loud, repeated, asymmetric one.</p>
+            <ul class="mt-6 space-y-2 text-sm">
+              <li>▸ Clear hierarchy: date, place, price</li>
+              <li>▸ Geometric display type, made for the event</li>
+              <li>▸ Two directions, tested side by side</li>
+            </ul>
           </div>
         </article>
 
-        <article class="project-card">
-          <a class="project-visual visual-two" href="#contact" aria-label="Project two placeholder — replace with your project link">
-            <span class="visual-label mono">PROJECT / 002</span>
-            <span class="visual-orbit"></span>
-            <span class="visual-word">SIGNAL<br>NOISE</span>
-            <span class="visual-small mono">RESEARCH / ITERATION / RESULT</span>
-          </a>
-          <div class="project-info">
-            <div><h3>Project title goes here</h3><p>What did you create, and what was your role?</p></div>
-            <span class="mono project-type">[ GRAPHIC ]</span>
+        <article class="grid lg:grid-cols-[2fr_3fr] gap-10 items-center reveal">
+          <div class="lg:order-1 order-2">
+            <p class="text-xs uppercase tracking-[0.3em] text-emberlt">Art direction · Research</p>
+            <h3 class="font-display font-extrabold text-4xl mt-3">Vision board</h3>
+            <p class="mt-4 leading-relaxed">The moodboard behind this site: punk editorial layouts, shattered chrome sci-fi, Japanese gig posters and magenta brand systems. It's where my style comes from: high contrast, strict grids, one loud accent.</p>
           </div>
+          <figure class="border-2 border-bone overflow-hidden group lg:order-2 order-1">
+            <img src="images/moodboard.png" alt="Moodboard collage: a black and white illustrator résumé, a shattered chrome sci-fi poster, a Japanese manga-style gig poster, and a magenta and black brand identity sheet." class="w-full group-hover:scale-[1.03] transition duration-700" />
+          </figure>
         </article>
-
-        <article class="project-card">
-          <a class="project-visual visual-three" href="#contact" aria-label="Project three placeholder — replace with your project link">
-            <span class="visual-label mono">PROJECT / 003</span>
-            <span class="visual-giant">03</span>
-            <span class="visual-three-copy">THOUGHT<br>INTO FORM<span>↗</span></span>
-          </a>
-          <div class="project-info">
-            <div><h3>Project title goes here</h3><p>Add the tools, process, and outcome that matter to an employer.</p></div>
-            <span class="mono project-type">[ DIGITAL ]</span>
-          </div>
-        </article>
-      </div>
-      <p class="work-note mono">NOTE: THESE ARE DESIGN PLACEHOLDERS — INSERT YOUR OWN PROJECT IMAGES AND CASE STUDIES.</p>
-    </section>
-
-    <section class="skills section-wrap section-pad" id="skills" aria-labelledby="skills-title">
-      <div class="section-heading">
-        <p class="eyebrow mono">03 / CAPABILITIES</p>
-        <span class="section-rule"></span>
-        <span class="mono section-count">TOOLS &amp; APPROACH</span>
-      </div>
-      <div class="skills-grid">
-        <h2 id="skills-title">What I<br>bring to<br><em>the table.</em></h2>
-        <div class="skills-list">
-          <div class="skill-row"><span class="mono">01</span><div><h3>Visual communication</h3><p>Layout, hierarchy, typography, colour, and composition.</p></div><span class="skill-mark">↗</span></div>
-          <div class="skill-row"><span class="mono">02</span><div><h3>Digital foundations</h3><p>HTML, CSS, JavaScript, responsive design, and accessible structure.</p></div><span class="skill-mark">↗</span></div>
-          <div class="skill-row"><span class="mono">03</span><div><h3>Creative problem-solving</h3><p>Research, ideation, iteration, feedback, and thoughtful decisions.</p></div><span class="skill-mark">↗</span></div>
-          <div class="skill-row"><span class="mono">04</span><div><h3>Tools &amp; software</h3><p>Replace this with the software and tools you can confidently use.</p></div><span class="skill-mark">↗</span></div>
-        </div>
       </div>
     </section>
 
-    <section class="contact section-wrap section-pad" id="contact" aria-labelledby="contact-title">
-      <div class="section-heading">
-        <p class="eyebrow mono">04 / NEXT STEPS</p>
-        <span class="section-rule"></span>
-        <span class="mono section-count">OPEN TO CONNECTION</span>
+    <!-- ===== SKILLS ===== -->
+    <section id="skills" class="border-t-2 border-ink dark:border-bone">
+      <div class="max-w-6xl mx-auto px-5 py-24 reveal">
+        <h2 class="font-display font-bold text-5xl mb-12">03 / Skills</h2>
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-0 border-2 border-ink dark:border-bone">
+          <li class="p-6 border-ink dark:border-bone border-b-2 sm:border-r-2 lg:border-b-0 hover:bg-ember hover:text-bone transition">
+            <h3 class="font-display font-bold text-xl">UX / UI</h3><p class="text-sm mt-2">Wireframes, prototypes, user flows, accessibility</p></li>
+          <li class="p-6 border-ink dark:border-bone border-b-2 lg:border-b-0 lg:border-r-2 hover:bg-ember hover:text-bone transition">
+            <h3 class="font-display font-bold text-xl">Graphic</h3><p class="text-sm mt-2">Posters, typography, branding, layout</p></li>
+          <li class="p-6 border-ink dark:border-bone border-b-2 sm:border-b-0 sm:border-r-2 hover:bg-ember hover:text-bone transition">
+            <h3 class="font-display font-bold text-xl">Tools</h3><p class="text-sm mt-2">Figma, Photoshop, Illustrator, InDesign</p></li>
+          <li class="p-6 hover:bg-ember hover:text-bone transition">
+            <h3 class="font-display font-bold text-xl">Code</h3><p class="text-sm mt-2">HTML, Tailwind CSS, Git &amp; GitHub Pages</p></li>
+        </ul>
       </div>
-      <p class="eyebrow mono">HAVE A PROJECT / OPPORTUNITY?</p>
-      <h2 id="contact-title">LET’S MAKE<br><span class="outline-word">SOMETHING</span><br>MATTER.</h2>
-      <div class="contact-bottom">
-        <p>Interested in collaborating, learning, or talking about design? I’d love to hear from you.</p>
-        <!-- Replace the email address below with your real contact email. -->
-        <a class="contact-link" href="mailto:YOUR.EMAIL@example.com">SAY HELLO <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="social-links">
-        <a href="https://github.com/YOUR-GITHUB-USERNAME" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-        <a href="https://www.linkedin.com/in/YOUR-LINKEDIN/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
-        <span class="mono">[YOUR CITY] / [PROVINCE] / CANADA</span>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="border-t-2 border-ink dark:border-bone bg-moss/15 dark:bg-ash">
+      <div class="max-w-6xl mx-auto px-5 py-24 reveal">
+        <h2 class="font-display font-bold text-5xl">04 / Contact</h2>
+        <p class="font-fairy italic text-3xl mt-6">Let's build something with structure and soul.</p>
+        <ul class="mt-10 space-y-4 text-lg">
+          <li><a class="underline underline-offset-4 hover:text-ember dark:hover:text-emberlt" href="mailto:addison@example.com">addison@example.com</a></li>
+          <li><a class="underline underline-offset-4 hover:text-ember dark:hover:text-emberlt" href="https://github.com/YOUR-USERNAME">GitHub</a></li>
+          <li><a class="underline underline-offset-4 hover:text-ember dark:hover:text-emberlt" href="https://www.linkedin.com/in/YOUR-PROFILE">LinkedIn</a></li>
+        </ul>
       </div>
     </section>
   </main>
 
-  <footer class="footer section-wrap">
-    <a class="wordmark" href="#top" aria-label="Back to top">A<span>/</span>F<span class="wordmark-dot">.</span></a>
-    <p class="mono">DESIGNED WITH INTENTION. © <span id="year"></span> YOUR NAME.</p>
-    <a class="mono back-top" href="#top">BACK TO TOP ↑</a>
+  <footer class="border-t-2 border-ink dark:border-bone">
+    <p class="max-w-6xl mx-auto px-5 py-6 text-xs uppercase tracking-widest">© 2026 Addison. Made with Tailwind CSS &amp; AI.</p>
   </footer>
 
-  <script src="assets/js/main.js"></script>
+  <script>
+    // fade sections in as you scroll
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), { threshold: .15 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  </script>
 </body>
 </html>
