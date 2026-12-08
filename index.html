@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,7 +8,9 @@
   <meta name="description" content="Addison: graphic & UX designer. Brutalist structure, fairytale soul." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=JetBrains+Mono:wght@400;600&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=JetBrains+Mono:wght@400;600&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap"
+    rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     // darkMode "media" = follows the visitor's browser/OS preference automatically
@@ -16,13 +19,13 @@
       theme: {
         extend: {
           colors: {
-            bone:   "#F3EEE3",  // light: parchment page
-            ink:    "#121110",  // dark: near-black concrete
-            ash:    "#2A2724",  // dark: raised surfaces
-            moss:   "#5B6B4E",  // cottage-core green (light accent)
-            ember:  "#D9541E",  // orange pipe line (light accent)
-            emberlt:"#FF7A3D",  // orange for dark mode
-            rose:   "#E2a4b8",  // soft fantasy pink
+            bone: "#F3EEE3",  // light: parchment page
+            ink: "#121110",  // dark: near-black concrete
+            ash: "#2A2724",  // dark: raised surfaces
+            moss: "#5B6B4E",  // cottage-core green (light accent)
+            ember: "#D9541E",  // orange pipe line (light accent)
+            emberlt: "#FF7A3D",  // orange for dark mode
+            rose: "#E2a4b8",  // soft fantasy pink
           },
           fontFamily: {
             display: ["Syne", "sans-serif"],
@@ -34,28 +37,71 @@
     };
   </script>
   <style>
-    html { scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
-    .grain { background-image: radial-gradient(currentColor 1px, transparent 1px); background-size: 4px 4px; opacity: .06; }
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.in { opacity: 1; transform: none; }
-    @keyframes blink { 50% { opacity: 0; } }
-    .caret::after { content: "_"; animation: blink 1s steps(1) infinite; }
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    .grain {
+      background-image: radial-gradient(currentColor 1px, transparent 1px);
+      background-size: 4px 4px;
+      opacity: .06;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .caret::after {
+      content: "_";
+      animation: blink 1s steps(1) infinite;
+    }
   </style>
 </head>
+
 <body class="bg-bone text-ink dark:bg-ink dark:text-bone font-mono antialiased selection:bg-ember selection:text-bone">
 
-  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 bg-ember text-bone px-4 py-2">Skip to content</a>
+  <a href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 bg-ember text-bone px-4 py-2">Skip
+    to content</a>
 
   <!-- ===== NAV ===== -->
   <header class="sticky top-0 z-40 border-b-2 border-ink dark:border-bone bg-bone/90 dark:bg-ink/90 backdrop-blur">
     <nav aria-label="Main" class="max-w-6xl mx-auto flex items-center justify-between px-5 py-4">
-      <a href="#top" class="font-display font-extrabold text-xl tracking-tight">ADDISON<span class="text-ember dark:text-emberlt">.</span></a>
+      <a href="#top" class="font-display font-extrabold text-xl tracking-tight">ADDISON<span
+          class="text-ember dark:text-emberlt">.</span></a>
       <ul class="flex gap-5 sm:gap-8 text-xs sm:text-sm uppercase tracking-widest">
-        <li><a class="hover:text-ember dark:hover:text-emberlt underline-offset-8 hover:underline" href="#about">About</a></li>
-        <li><a class="hover:text-ember dark:hover:text-emberlt underline-offset-8 hover:underline" href="#work">Work</a></li>
-        <li><a class="hover:text-ember dark:hover:text-emberlt underline-offset-8 hover:underline" href="#skills">Skills</a></li>
-        <li><a class="hover:text-ember dark:hover:text-emberlt underline-offset-8 hover:underline" href="#contact">Contact</a></li>
+        <li><a class="hover:text-ember dark:hover:text-emberlt underline-offset-8 hover:underline"
+            href="#about">About</a></li>
+        <li><a class="hover:text-ember dark:hover:text-emberlt underline-offset-8 hover:underline" href="#work">Work</a>
+        </li>
+        <li><a class="hover:text-ember dark:hover:text-emberlt underline-offset-8 hover:underline"
+            href="#skills">Skills</a></li>
+        <li><a class="hover:text-ember dark:hover:text-emberlt underline-offset-8 hover:underline"
+            href="#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
@@ -71,7 +117,8 @@
 
       <div class="relative max-w-6xl mx-auto px-5 w-full pl-[20%]">
         <p class="text-xs uppercase tracking-[0.4em] mb-6">Graphic &amp; UX Designer — Portfolio 2026</p>
-        <h1 class="font-display font-extrabold leading-[0.85] text-[16vw] sm:text-[11vw] lg:text-[9rem] tracking-tighter">
+        <h1
+          class="font-display font-extrabold leading-[0.85] text-[16vw] sm:text-[11vw] lg:text-[9rem] tracking-tighter">
           port<span class="text-ember dark:text-emberlt">folio</span>
         </h1>
         <p class="font-fairy italic text-2xl sm:text-4xl mt-6 max-w-2xl">
@@ -79,8 +126,12 @@
         </p>
         <p class="mt-6 max-w-xl text-sm leading-relaxed caret">I design bold, quiet, confident work</p>
         <div class="mt-10 flex flex-wrap gap-4">
-          <a href="#work" class="border-2 border-ink dark:border-bone bg-ink text-bone dark:bg-bone dark:text-ink px-6 py-3 uppercase tracking-widest text-sm shadow-[6px_6px_0_0_#D9541E] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition">View work</a>
-          <a href="#contact" class="border-2 border-ink dark:border-bone px-6 py-3 uppercase tracking-widest text-sm hover:bg-ink hover:text-bone dark:hover:bg-bone dark:hover:text-ink transition">Hire me</a>
+          <a href="#work"
+            class="border-2 border-ink dark:border-bone bg-ink text-bone dark:bg-bone dark:text-ink px-6 py-3 uppercase tracking-widest text-sm shadow-[6px_6px_0_0_#D9541E] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition">View
+            work</a>
+          <a href="#contact"
+            class="border-2 border-ink dark:border-bone px-6 py-3 uppercase tracking-widest text-sm hover:bg-ink hover:text-bone dark:hover:bg-bone dark:hover:text-ink transition">Hire
+            me</a>
         </div>
       </div>
     </section>
@@ -91,8 +142,13 @@
         <h2 class="font-display font-bold text-5xl">01 /<br />About</h2>
         <div class="space-y-6 text-base leading-relaxed">
           <p class="font-fairy italic text-3xl">“Bold without shouting. Confident, but humble.”</p>
-          <p>I'm Addison, a designer who lives between two worlds: the raw grids and honest materials of brutalism, and the soft light of cottage-core fantasy. I'm inspired by the worlds of <em>Arcane</em>, <em>Berserk</em>, <em>Cyberpunk: Edgerunners</em> and <em>NieR: Automata</em>: stories about dystopia, hope and what it means to be human.</p>
-          <p>I bring that to clients as work that is clear first and atmospheric second. Layout serves the content, never the other way around.</p>
+          <p>I'm Addison, a designer who lives between two worlds: the raw grids and honest materials of brutalism, and
+            the soft light of cottage-core fantasy. I'm inspired by the worlds of <em>Arcane</em>, <em>Berserk</em>,
+            <em>Cyberpunk: Edgerunners</em> and <em>NieR: Automata</em>: stories about dystopia, hope and what it means
+            to be human.
+          </p>
+          <p>I bring that to clients as work that is clear first and atmospheric second. Layout serves the content,
+            never the other way around.</p>
         </div>
       </div>
     </section>
@@ -104,12 +160,16 @@
 
         <article class="grid lg:grid-cols-[3fr_2fr] gap-10 items-center mb-24 reveal">
           <figure class="border-2 border-bone overflow-hidden group">
-            <img src="images/comickaze.png" alt="Two Comickaze convention posters: a glowing white-outline mech robot over a dark crowd, and a large repeating mech with bold geometric title type." class="w-full group-hover:scale-[1.03] transition duration-700" />
+            <img src="images/comickaze.png"
+              alt="Two Comickaze convention posters: a glowing white-outline mech robot over a dark crowd, and a large repeating mech with bold geometric title type."
+              class="w-full group-hover:scale-[1.03] transition duration-700" />
           </figure>
           <div>
             <p class="text-xs uppercase tracking-[0.3em] text-emberlt">Poster design · Typography</p>
             <h3 class="font-display font-extrabold text-4xl mt-3">COMICKAZE</h3>
-            <p class="mt-4 leading-relaxed">Event posters for a comic convention in Brantford. I used an edge-detect neon treatment to turn a mech into a glowing outline, then compared a calm centered layout with a loud, repeated, asymmetric one.</p>
+            <p class="mt-4 leading-relaxed">Event posters for a comic convention in Brantford. I used an edge-detect
+              neon treatment to turn a mech into a glowing outline, then compared a calm centered layout with a loud,
+              repeated, asymmetric one.</p>
             <ul class="mt-6 space-y-2 text-sm">
               <li>▸ Clear hierarchy: date, place, price</li>
               <li>▸ Geometric display type, made for the event</li>
@@ -122,10 +182,14 @@
           <div class="lg:order-1 order-2">
             <p class="text-xs uppercase tracking-[0.3em] text-emberlt">Art direction · Research</p>
             <h3 class="font-display font-extrabold text-4xl mt-3">Vision board</h3>
-            <p class="mt-4 leading-relaxed">The moodboard behind this site: punk editorial layouts, shattered chrome sci-fi, Japanese gig posters and magenta brand systems. It's where my style comes from: high contrast, strict grids, one loud accent.</p>
+            <p class="mt-4 leading-relaxed">The moodboard behind this site: punk editorial layouts, shattered chrome
+              sci-fi, Japanese gig posters and magenta brand systems. It's where my style comes from: high contrast,
+              strict grids, one loud accent.</p>
           </div>
           <figure class="border-2 border-bone overflow-hidden group lg:order-2 order-1">
-            <img src="images/moodboard.png" alt="Moodboard collage: a black and white illustrator résumé, a shattered chrome sci-fi poster, a Japanese manga-style gig poster, and a magenta and black brand identity sheet." class="w-full group-hover:scale-[1.03] transition duration-700" />
+            <img src="images/moodboard.png"
+              alt="Moodboard collage: a black and white illustrator résumé, a shattered chrome sci-fi poster, a Japanese manga-style gig poster, and a magenta and black brand identity sheet."
+              class="w-full group-hover:scale-[1.03] transition duration-700" />
           </figure>
         </article>
       </div>
@@ -136,14 +200,25 @@
       <div class="max-w-6xl mx-auto px-5 py-24 reveal">
         <h2 class="font-display font-bold text-5xl mb-12">03 / Skills</h2>
         <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-0 border-2 border-ink dark:border-bone">
-          <li class="p-6 border-ink dark:border-bone border-b-2 sm:border-r-2 lg:border-b-0 hover:bg-ember hover:text-bone transition">
-            <h3 class="font-display font-bold text-xl">UX / UI</h3><p class="text-sm mt-2">Wireframes, prototypes, user flows, accessibility</p></li>
-          <li class="p-6 border-ink dark:border-bone border-b-2 lg:border-b-0 lg:border-r-2 hover:bg-ember hover:text-bone transition">
-            <h3 class="font-display font-bold text-xl">Graphic</h3><p class="text-sm mt-2">Posters, typography, branding, layout</p></li>
-          <li class="p-6 border-ink dark:border-bone border-b-2 sm:border-b-0 sm:border-r-2 hover:bg-ember hover:text-bone transition">
-            <h3 class="font-display font-bold text-xl">Tools</h3><p class="text-sm mt-2">Figma, Photoshop, Illustrator, InDesign</p></li>
+          <li
+            class="p-6 border-ink dark:border-bone border-b-2 sm:border-r-2 lg:border-b-0 hover:bg-ember hover:text-bone transition">
+            <h3 class="font-display font-bold text-xl">UX / UI</h3>
+            <p class="text-sm mt-2">Wireframes, prototypes, user flows, accessibility</p>
+          </li>
+          <li
+            class="p-6 border-ink dark:border-bone border-b-2 lg:border-b-0 lg:border-r-2 hover:bg-ember hover:text-bone transition">
+            <h3 class="font-display font-bold text-xl">Graphic</h3>
+            <p class="text-sm mt-2">Posters, typography, branding, layout</p>
+          </li>
+          <li
+            class="p-6 border-ink dark:border-bone border-b-2 sm:border-b-0 sm:border-r-2 hover:bg-ember hover:text-bone transition">
+            <h3 class="font-display font-bold text-xl">Tools</h3>
+            <p class="text-sm mt-2">Figma, Photoshop, Illustrator, InDesign</p>
+          </li>
           <li class="p-6 hover:bg-ember hover:text-bone transition">
-            <h3 class="font-display font-bold text-xl">Code</h3><p class="text-sm mt-2">HTML, Tailwind CSS, Git &amp; GitHub Pages</p></li>
+            <h3 class="font-display font-bold text-xl">Code</h3>
+            <p class="text-sm mt-2">HTML, Tailwind CSS, Git &amp; GitHub Pages</p>
+          </li>
         </ul>
       </div>
     </section>
@@ -154,16 +229,20 @@
         <h2 class="font-display font-bold text-5xl">04 / Contact</h2>
         <p class="font-fairy italic text-3xl mt-6">Let's build something with structure and soul.</p>
         <ul class="mt-10 space-y-4 text-lg">
-          <li><a class="underline underline-offset-4 hover:text-ember dark:hover:text-emberlt" href="mailto:addison@example.com">addison@example.com</a></li>
-          <li><a class="underline underline-offset-4 hover:text-ember dark:hover:text-emberlt" href="https://github.com/YOUR-USERNAME">GitHub</a></li>
-          <li><a class="underline underline-offset-4 hover:text-ember dark:hover:text-emberlt" href="https://www.linkedin.com/in/YOUR-PROFILE">LinkedIn</a></li>
+          <li><a class="underline underline-offset-4 hover:text-ember dark:hover:text-emberlt"
+              href="mailto:addison@example.com">addison@example.com</a></li>
+          <li><a class="underline underline-offset-4 hover:text-ember dark:hover:text-emberlt"
+              href="https://github.com/YOUR-USERNAME">GitHub</a></li>
+          <li><a class="underline underline-offset-4 hover:text-ember dark:hover:text-emberlt"
+              href="https://www.linkedin.com/in/YOUR-PROFILE">LinkedIn</a></li>
         </ul>
       </div>
     </section>
   </main>
 
   <footer class="border-t-2 border-ink dark:border-bone">
-    <p class="max-w-6xl mx-auto px-5 py-6 text-xs uppercase tracking-widest">© 2026 Addison. Made with Tailwind CSS &amp; AI.</p>
+    <p class="max-w-6xl mx-auto px-5 py-6 text-xs uppercase tracking-widest">© 2026 Addison. Made with Tailwind CSS
+      &amp; AI.</p>
   </footer>
 
   <script>
@@ -172,4 +251,5 @@
     document.querySelectorAll(".reveal").forEach(el => io.observe(el));
   </script>
 </body>
+
 </html>
